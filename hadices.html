@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadices del Profeta ﷺ — Conoce el Islam</title>
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/comun.js"></script>
+<script src="js/muescas.js"></script>
+<script src="datos/hadices/indice.js"></script>
+<script src="datos/hadices_tr/indice.js"></script>
+</head>
+<body>
+<main class="contenedor dos-col">
+
+<aside class="lateral">
+  <h4><span class="e">Temas</span><span class="t i">Konular</span></h4>
+  <div id="temas"></div>
+  <h4 style="margin-top:16px"><span class="e">Grado de autenticidad</span><span class="t">Sıhhat derecesi</span></h4>
+  <div id="grados"></div>
+</aside>
+
+<section>
+  <h1><span class="e">Hadices del Profeta Muhammad ﷺ</span><span class="t">Hz. Muhammed'in ﷺ Hadisleri</span></h1>
+  <p class="mudo"><span class="e">Dichos, hechos y enseñanzas del Profeta ﷺ en árabe y español. Cada hadiz incluye quién lo registró, su grado de autenticidad, su explicación y, cuando la hay, la lista de enseñanzas que se extraen de él.</span><span class="t">Peygamber'in ﷺ sözleri, fiilleri ve öğretileri; Arapça, İspanyolca ve Türkçe. Her hadiste onu kimin rivayet ettiği, sıhhat derecesi, açıklaması ve varsa hadisten çıkarılan dersler yer alır.</span></p>
+
+  <details class="nota">
+    <summary><strong><span class="e">Cómo leer un hadiz: fuentes, época y grados</span><span class="t">Bir hadis nasıl okunur: kaynaklar, dönem ve dereceler</span></strong></summary>
+    <p><span class="e">Un <strong>hadiz</strong> transmite lo que el Profeta ﷺ dijo, hizo o aprobó durante su misión (610–632 d. C.). Sus compañeros lo memorizaron y transmitieron, y los sabios de los siglos VIII y IX lo reunieron en colecciones, comprobando la fiabilidad de cada transmisor.</span><span class="t"><strong>Hadis</strong>, Peygamber'in ﷺ peygamberliği süresince (m. 610–632) söylediklerini, yaptıklarını veya onayladıklarını aktarır. Sahâbe bunları ezberleyip nakletmiş, 8. ve 9. yüzyıl âlimleri de her râvinin güvenilirliğini inceleyerek bunları eserlerde toplamıştır.</span></p>
+    <ul>
+      <li><span class="e"><strong>«Registrado por…»</strong> indica la colección de origen: Al-Bujari (810–870), Muslim (c. 815–875), Abu Dawud (817–889), At-Tirmidhi (824–892), An-Nasa'i (829–915), Ibn Mayah (824–887), Áhmad (780–855), Málik (711–795).</span><span class="t"><strong>«Registrado por…» (… rivayet etmiştir)</strong> hadisin kaynak eserini gösterir: Buhârî (810–870), Müslim (y. 815–875), Ebû Dâvûd (817–889), Tirmizî (824–892), Nesâî (829–915), İbn Mâce (824–887), Ahmed b. Hanbel (780–855), İmam Mâlik (711–795).</span></li>
+      <li><span class="e"><strong>«Registrado por Al-Bujari y Muslim»</strong> significa que figura en las dos colecciones más rigurosas: es el nivel más alto de autenticidad.</span><span class="t"><strong>«Registrado por Al-Bujari y Muslim» (Müttefekun aleyh)</strong>, hadisin en titiz iki eserde, Buhârî ve Müslim'de birlikte yer aldığı anlamına gelir: en yüksek sıhhat derecesidir.</span></li>
+      <li><span class="e"><strong>Sahih</strong> (auténtico, verídico): máxima fiabilidad. <strong>Hasan</strong> (bueno, aceptable): fiable, sirve como prueba. <strong>Da'if</strong> (débil): no sirve para establecer creencias ni normas.</span><span class="t"><strong>Sahih</strong> (İsp. auténtico, verídico): en yüksek güvenilirlik. <strong>Hasen</strong> (İsp. bueno, aceptable): güvenilir, delil olur. <strong>Zayıf</strong> (İsp. débil): inanç veya hüküm koymada delil olmaz.</span></li>
+      <li><span class="e">El narrador que aparece al principio («De Abu Huraira…», «Aisha narró…») es el compañero o compañera que lo oyó del Profeta ﷺ.</span><span class="t">Baştaki râvi («De Abu Huraira…» = Ebû Hüreyre'den, «Aisha narró…» = Âişe rivayet etti) hadisi Peygamber'den ﷺ duyan sahâbîdir.</span></li>
+    </ul>
+    <p><span class="e">Más detalles en <a href="guia.html#fuentes-islam">la guía: el Corán y la Sunna</a>.</span><span class="t">Ayrıntılar için <a href="guia.html#fuentes-islam">rehber: Kur'an ve Sünnet</a>.</span></p>
+  </details>
+
+  <div class="herramientas">
+    <input id="buscar" class="campo" type="search" data-ph-es="Buscar en los hadices: oración, paciencia…" data-ph-tr="Hadislerde ara: namaz, sabır, niyet…" style="flex:1;min-width:230px" autocomplete="off">
+    <button id="btn-buscar" class="btn primario"><span class="e">Buscar</span><span class="t i">Ara</span></button>
+    <button id="btn-limpiar" class="btn"><span class="e">Limpiar</span><span class="t i">Temizle</span></button>
+  </div>
+  <p id="estado" class="mudo"></p>
+  <div id="lista"></div>
+  <div id="paginas" class="paginas"></div>
+</section>
+
+</main>
+<script src="js/hadices.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glosario — Conoce el Islam</title>
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/comun.js"></script>
+<script src="i18n/glosario.tr.js"></script>
+</head>
+<body>
+<main class="contenedor estrecho">
+<h1><span class="e">Glosario de términos islámicos</span><span class="t">İslamî terimler sözlüğü</span></h1>
+<p class="mudo"><span class="e">Las palabras árabes más habituales, con su escritura y su significado. Las transcripciones varían de un libro a otro (por ejemplo, <em>hajj</em>, <em>hach</em> o <em>hayy</em>); aquí se usa una forma sencilla para hispanohablantes.</span><span class="t">En sık kullanılan Arapça kelimeler, yazılışları ve anlamlarıyla. Yazımlar kitaptan kitaba değişir (örneğin <em>hajj</em>, <em>hach</em> veya <em>hayy</em>); burada İspanyolca konuşanlar için sade bir yazım kullanılmıştır. Soldaki sütun terimin İspanyolcadaki yazılışıdır; altında Türkçedeki karşılığı görünür.</span></p>
+<input id="filtro" class="campo" type="search" data-ph-es="Filtrar el glosario…" data-ph-tr="Sözlükte ara…" autocomplete="off">
+<div class="tabla-scroll">
+<table id="tabla">
+  <tr><th><span class="e">Término</span><span class="t i">Terim</span></th><th><span class="e">Árabe</span><span class="t i">Arapça</span></th><th><span class="e">Significado</span><span class="t i">Anlamı</span></th></tr>
+</table>
+</div>
+<p id="vacio" class="mudo" hidden><span class="e">Ningún término coincide.</span><span class="t i">Eşleşen terim yok.</span></p>
+</main>
+<script>
+(function () {
+  var T = [
+    ["Adhán", "أذان", "La llamada a la oración, que anuncia la entrada de cada una de las cinco oraciones."],
+    ["Ajira", "آخرة", "La otra vida, la vida eterna tras la muerte y el Juicio."],
+    ["Ajlaq", "أخلاق", "El carácter y los modales; la ética."],
+    ["Aleya (aya)", "آية", "Cada versículo del Corán. Literalmente, «signo»."],
+    ["Al-hamdu lil-lah", "الحمد لله", "«Alabado sea Dios». Expresión de gratitud."],
+    ["Allah / Al-lah", "الله", "El nombre de Dios en árabe: el único Dios, Creador de todo."],
+    ["Al-lahu akbar", "الله أكبر", "«Dios es el más grande». Se llama takbir."],
+    ["Amín", "آمين", "«¡Oh Dios, responde!». Se dice al terminar Al-Fátiha y las súplicas."],
+    ["Ansar", "أنصار", "«Los auxiliadores»: los habitantes de Medina que acogieron al Profeta ﷺ y a los emigrados."],
+    ["Aqida", "عقيدة", "El credo; el conjunto de las creencias."],
+    ["Asr", "عصر", "La oración de la tarde."],
+    ["As-salamu alaikum", "السلام عليكم", "«La paz sea con vosotros». El saludo islámico."],
+    ["Awra", "عورة", "Las partes del cuerpo que deben cubrirse ante los demás y en la oración."],
+    ["Baraka", "بركة", "Bendición; el bien abundante que procede de Dios."],
+    ["Bid'a", "بدعة", "Innovación en la religión: introducir en el culto algo sin base en el Corán o la Sunna."],
+    ["Bismil-lah", "بسم الله", "«En el nombre de Dios». Se dice al comenzar cualquier acción."],
+    ["Califa (jalifa)", "خليفة", "Sucesor; el dirigente de la comunidad musulmana tras el Profeta ﷺ."],
+    ["Da'wa", "دعوة", "Invitar a los demás a conocer el Islam, con sabiduría y buenas maneras."],
+    ["Dhikr", "ذكر", "El recuerdo de Dios con la lengua y el corazón."],
+    ["Dhuhr", "ظهر", "La oración del mediodía."],
+    ["Din", "دين", "La religión como forma completa de vida."],
+    ["Du'a", "دعاء", "La súplica: pedir a Dios directamente, en cualquier idioma."],
+    ["Dunia", "دنيا", "La vida de este mundo."],
+    ["Eid (Id)", "عيد", "Fiesta. Hay dos: Eid al-Fitr (fin de Ramadán) y Eid al-Adha (fiesta del sacrificio)."],
+    ["Fard", "فرض", "Obligatorio: lo que Dios ha ordenado de forma firme."],
+    ["Fátiha", "الفاتحة", "«La que abre»: la primera sura del Corán, que se recita en cada rak'a."],
+    ["Fatwa", "فتوى", "Dictamen de un sabio sobre una cuestión religiosa concreta."],
+    ["Fayr", "فجر", "El alba; la oración del alba."],
+    ["Fiqh", "فقه", "La jurisprudencia islámica: el estudio de las normas prácticas."],
+    ["Fitra", "فطرة", "La naturaleza innata con la que Dios crea a cada persona, inclinada a reconocerlo."],
+    ["Ghiba", "غيبة", "Hablar de alguien en su ausencia diciendo algo que le disgustaría. Está prohibido."],
+    ["Ghusl", "غسل", "El baño completo de purificación."],
+    ["Hadiz", "حديث", "Relato que transmite un dicho, un hecho o una aprobación del Profeta ﷺ."],
+    ["Hajj", "حج", "La peregrinación a La Meca, quinto pilar del Islam."],
+    ["Halal", "حلال", "Lícito, permitido."],
+    ["Haram", "حرام", "Ilícito, prohibido."],
+    ["Hasan", "حسن", "«Bueno»: grado de hadiz aceptable, por debajo del sahih."],
+    ["Hégira (hiyra)", "هجرة", "La emigración del Profeta ﷺ de La Meca a Medina (622 d. C.), inicio del calendario islámico."],
+    ["Hiyab", "حجاب", "El velo; en sentido amplio, el recato en la vestimenta y la conducta."],
+    ["Ibada", "عبادة", "Adoración: todo acto, dicho o intención que agrada a Dios."],
+    ["Iftar", "إفطار", "La comida con la que se rompe el ayuno al ponerse el sol."],
+    ["Ihram", "إحرام", "El estado de consagración del peregrino, y la vestimenta que lleva."],
+    ["Ihsán", "إحسان", "La excelencia: adorar a Dios como si Lo vieras."],
+    ["Ijlás", "إخلاص", "La sinceridad: actuar solo por Dios. También es el nombre de la sura 112."],
+    ["Imam", "إمام", "Quien dirige la oración; también, un gran sabio."],
+    ["Imán", "إيمان", "La fe."],
+    ["In sha Al-lah", "إن شاء الله", "«Si Dios quiere». Se dice al hablar del futuro."],
+    ["Injil", "إنجيل", "El Evangelio revelado a Jesús, la paz sea con él."],
+    ["Isha", "عشاء", "La oración de la noche."],
+    ["Islam", "إسلام", "La entrega voluntaria a Dios."],
+    ["Isnad", "إسناد", "La cadena de transmisores de un hadiz."],
+    ["Istigfar", "استغفار", "Pedir perdón a Dios."],
+    ["Jutba", "خطبة", "El sermón, en especial el del viernes."],
+    ["Kaaba", "كعبة", "El edificio cúbico de La Meca, primera casa dedicada a la adoración de Dios, hacia la que se orientan los musulmanes al rezar."],
+    ["Kafir", "كافر", "Quien rechaza la fe tras haberle llegado con claridad. No debe usarse como insulto."],
+    ["Mahr", "مهر", "La dote que el novio entrega a la novia al casarse; es un derecho de ella."],
+    ["Magrib", "مغرب", "El ocaso; la oración del ocaso."],
+    ["Makruh", "مكروه", "Desaconsejado: es mejor evitarlo, aunque hacerlo no es pecado."],
+    ["Ma sha Al-lah", "ما شاء الله", "«Lo que Dios ha querido». Expresión de admiración."],
+    ["Masyid (mezquita)", "مسجد", "El lugar de oración de los musulmanes."],
+    ["Muecín (muádhdhin)", "مؤذن", "Quien hace la llamada a la oración."],
+    ["Muhayirun", "مهاجرون", "«Los emigrados»: los musulmanes que emigraron de La Meca a Medina."],
+    ["Mu'min", "مؤمن", "Creyente."],
+    ["Mustahabb / Sunna", "مستحب", "Recomendado: tiene recompensa, pero omitirlo no es pecado."],
+    ["Nafs", "نفس", "El alma; el ego con sus inclinaciones."],
+    ["Nabi", "نبي", "Profeta."],
+    ["Nikah", "نكاح", "El matrimonio."],
+    ["Nisab", "نصاب", "La cantidad mínima de bienes a partir de la cual es obligatorio el zakat."],
+    ["Niyya", "نية", "La intención. Las obras valen según la intención con que se hacen."],
+    ["Qadar", "قدر", "El decreto divino."],
+    ["Qibla", "قبلة", "La dirección de la Kaaba, hacia la que se reza."],
+    ["Quraish", "قريش", "La tribu de La Meca a la que pertenecía el Profeta ﷺ."],
+    ["Rak'a", "ركعة", "Cada unidad de la oración (plural: rak'at)."],
+    ["Ramadán", "رمضان", "El noveno mes lunar, mes del ayuno."],
+    ["Rasul", "رسول", "Mensajero: profeta enviado con un mensaje o una ley."],
+    ["Riba", "ربا", "La usura o el interés. Está prohibido."],
+    ["Rukú", "ركوع", "La inclinación en la oración."],
+    ["Sabr", "صبر", "La paciencia y la perseverancia."],
+    ["Sadaqa", "صدقة", "La caridad voluntaria."],
+    ["Sahaba", "صحابة", "Los compañeros del Profeta ﷺ."],
+    ["Sahih", "صحيح", "«Auténtico»: el grado más alto de fiabilidad de un hadiz."],
+    ["Salat", "صلاة", "La oración ritual, segundo pilar del Islam."],
+    ["Sawm (siyam)", "صوم", "El ayuno."],
+    ["Shahada", "شهادة", "El testimonio de fe."],
+    ["Shaitán", "شيطان", "Satanás; todo aquel que incita al mal."],
+    ["Sharía", "شريعة", "El camino trazado por Dios: el conjunto de Sus enseñanzas y normas."],
+    ["Shirk", "شرك", "Asociar a otros con Dios en lo que solo Le corresponde a Él. Es el pecado más grave."],
+    ["Sira", "سيرة", "La biografía del Profeta ﷺ."],
+    ["Subhana Al-lah", "سبحان الله", "«Glorificado sea Dios»."],
+    ["Suhur", "سحور", "La comida anterior al alba en los días de ayuno."],
+    ["Sunna", "سنة", "El ejemplo y la enseñanza del Profeta ﷺ. También, un acto recomendado."],
+    ["Sura", "سورة", "Cada uno de los 114 capítulos del Corán."],
+    ["Suyud", "سجود", "La prosternación."],
+    ["Tafsir", "تفسير", "La explicación o exégesis del Corán."],
+    ["Takbir", "تكبير", "Decir «Al-lahu akbar»."],
+    ["Taqwa", "تقوى", "La conciencia de Dios: tenerlo presente y guardarse de lo que Le desagrada."],
+    ["Tarawih", "تراويح", "Las oraciones nocturnas voluntarias de Ramadán."],
+    ["Tashahhud", "تشهد", "La recitación del testimonio que se hace sentado en la oración."],
+    ["Tawaf", "طواف", "Las siete vueltas alrededor de la Kaaba."],
+    ["Tawba", "توبة", "El arrepentimiento: volver a Dios."],
+    ["Tawhid", "توحيد", "La unicidad de Dios: el fundamento del Islam."],
+    ["Tawrat", "توراة", "La Torá revelada a Moisés, la paz sea con él."],
+    ["Tayámmum", "تيمم", "La purificación con tierra limpia cuando no se puede usar agua."],
+    ["Umma", "أمة", "La comunidad de todos los musulmanes."],
+    ["Umra", "عمرة", "La peregrinación menor a La Meca, que puede hacerse en cualquier época."],
+    ["Wahy", "وحي", "La revelación divina."],
+    ["Witr", "وتر", "Oración de número impar de rak'at que se hace por la noche, después del isha."],
+    ["Wudú", "وضوء", "La ablución que precede a la oración."],
+    ["Yahannam", "جهنم", "El Infierno."],
+    ["Yama'a", "جماعة", "El grupo; la oración en comunidad."],
+    ["Yanna", "جنة", "El Paraíso. Literalmente, «jardín»."],
+    ["Yibril", "جبريل", "El ángel Gabriel, que trajo la revelación."],
+    ["Yinn", "جن", "Los genios: criaturas invisibles creadas de fuego, con libre albedrío como los humanos."],
+    ["Yumu'a", "جمعة", "El viernes; la oración comunitaria del viernes."],
+    ["Zabur", "زبور", "Los Salmos revelados a David, la paz sea con él."],
+    ["Zakat", "زكاة", "La limosna obligatoria anual, tercer pilar del Islam."],
+    ["ﷺ", "صلى الله عليه وسلم", "«Sal-la Al-lahu alaihi wa sal-lam»: «que Dios lo bendiga y le dé paz». Se dice al mencionar al Profeta Muhammad."]
+  ];
+  var ultimo = T.pop(); T.sort(function (a, b) { return a[0].localeCompare(b[0], "es"); }); T.push(ultimo);
+  var tabla = document.getElementById("tabla"), vacio = document.getElementById("vacio");
+  var cab = tabla.innerHTML, G = window.GLOSARIO_TR || {};
+  function pinta(f) {
+    f = Comun.norm(f);
+    var filas = T.filter(function (t) { var g = G[t[0]] || ["", ""]; return !f || Comun.norm(t[0] + " " + t[2] + " " + g[0] + " " + g[1]).indexOf(f) !== -1 || t[1].indexOf(f) !== -1; });
+    tabla.innerHTML = cab + filas.map(function (t) {
+      var g = G[t[0]] || [];
+      return "<tr><td><strong>" + Comun.esc(t[0]) + "</strong>" + (g[0] ? '<span class="t" style="display:block">' + Comun.esc(g[0]) + "</span>" : "") + '</td><td class="ar-linea" lang="ar">' + Comun.esc(t[1]) + "</td><td>" + Comun.t(Comun.esc(t[2]), Comun.esc(g[1] || "")) + "</td></tr>";
+    }).join("");
+    vacio.hidden = filas.length > 0;
+  }
+  document.getElementById("filtro").addEventListener("input", function () { pinta(this.value.trim()); });
+  pinta("");
+})();
+</script>
+</body>
+</html>

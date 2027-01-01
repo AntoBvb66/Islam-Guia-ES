@@ -1,0 +1,50 @@
+CONOCE EL ISLAM — Guía para nuevos musulmanes (en español)
+===========================================================
+
+CÓMO USARLO / NASIL KULLANILIR
+  Abre "index.html" con doble clic. Funciona sin internet.
+  "index.html" dosyasına çift tıklayın. İnternet olmadan çalışır.
+
+EN LA WEB / İNTERNETTE
+  https://antobvb66.github.io/Islam-Guia-ES/
+
+ME QUEDÉ AQUÍ / KALDIĞIM YER
+  Toca el marcador junto a una aleya, un hadiz o un apartado. Al volver a entrar, la página se
+  abre ahí, y el inicio muestra tus marcas. Se guardan solo en ese navegador.
+  Ayetin, hadisin veya başlığın yanındaki işarete dokun. Tekrar girdiğinde sayfa oradan açılır,
+  ana sayfada da işaretlerin görünür. Yalnızca o tarayıcıda saklanır.
+
+IDIOMA / DİL
+  Arriba a la derecha: ES (español) · TR (turco) · ES+TR (los dos; el turco debajo, en otro color).
+  Sağ üstte: ES (İspanyolca) · TR (Türkçe) · ES+TR (ikisi birden; Türkçe altta, farklı renkte).
+
+PÁGINAS / SAYFALAR
+  index.html     Inicio y primeros pasos            (Ana sayfa, ilk adımlar)
+  guia.html      Guía del nuevo musulmán            (Yeni Müslüman rehberi)
+  oracion.html   Ablución y oración paso a paso     (Abdest ve namaz)
+  coran.html     Corán: árabe + español + tafsir    (Kuran: Arapça + meal + tefsir)
+  hadices.html   1956 hadices con explicación       (Açıklamalı 1956 hadis)
+  glosario.html  Glosario de términos               (Sözlük)
+
+ENLACES DIRECTOS / DOĞRUDAN BAĞLANTILAR
+  coran.html#2:255        sura 2, aleya 255
+  coran.html?q=paciencia  buscar una palabra en todo el Corán
+  hadices.html#h2962      un hadiz concreto
+  hadices.html?q=oración  buscar en los hadices
+
+CARPETAS / KLASÖRLER
+  datos/quran    114 suras (un archivo por sura)
+  datos/hadices  hadices por tema
+  datos/quran_tr, datos/hadices_tr   Türkçe meal, tefsir ve hadisler
+  i18n           Türkçe çeviriler (rehber, namaz, sözlük)
+  datos/raw      los mismos datos en JSON (coran_ar_es_tafsir.json, hadices_ar_es.json)
+  css, js, fonts estilo, programas y tipografía árabe
+
+FUENTES / KAYNAKLAR
+  Corán (texto árabe, traducción de Muhammad Isa García, tafsir Al-Mukhtasar): QuranEnc.com
+  Datos de las suras (lugar y orden de revelación): Quran.com
+  Hadices (árabe, español, fuente, grado, explicación): HadeethEnc.com
+  Tipografía: Scheherazade New, SIL Global (licencia OFL, ver fonts/OFL.txt)
+
+  Los textos de la guía, la oración y el glosario se redactaron para este material.
+  Conviene que una persona de conocimiento los revise antes de distribuirlos.

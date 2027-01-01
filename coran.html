@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Corán en árabe y español — Conoce el Islam</title>
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/comun.js"></script>
+<script src="js/muescas.js"></script>
+<script src="datos/quran/indice.js"></script>
+<script src="datos/quran_tr/indice.js"></script>
+</head>
+<body>
+<main class="contenedor dos-col">
+
+<aside class="lateral">
+  <h4><span class="e">Las 114 suras</span><span class="t">114 sure</span></h4>
+  <input id="filtro-suras" class="campo" type="search" data-ph-es="Buscar sura: nombre o número…" data-ph-tr="Sure ara: ad veya numara…" autocomplete="off">
+  <div id="lista-suras" class="lista-suras" style="margin-top:10px"></div>
+</aside>
+
+<section>
+  <div class="herramientas">
+    <input id="buscar" class="campo" type="search" data-ph-es="Buscar una palabra en todo el Corán… o ir a 2:255" data-ph-tr="Tüm Kur'an'da kelime ara… veya 2:255'e git" style="flex:1;min-width:230px" autocomplete="off">
+    <button id="btn-buscar" class="btn primario"><span class="e">Buscar</span><span class="t i">Ara</span></button>
+  </div>
+  <div class="herramientas">
+    <button class="btn activo" data-ver="ar" title="Mostrar u ocultar el texto árabe"><span class="e">Árabe</span><span class="t i">Arapça</span></button>
+    <button class="btn activo" data-ver="notas" title="Mostrar u ocultar las notas del traductor"><span class="e">Notas</span><span class="t i">Dipnotlar</span></button>
+    <button class="btn activo" data-ver="tafsir" title="Mostrar u ocultar la explicación (tafsir)"><span class="e">Tafsir</span><span class="t i">Tefsir</span></button>
+    <span class="sep"></span>
+    <span class="mudo"><span class="e">Tamaño del árabe</span><span class="t i">Arapça yazı boyutu</span></span>
+    <button class="btn" id="ar-menos" aria-label="Reducir texto árabe">A−</button>
+    <button class="btn" id="ar-mas" aria-label="Aumentar texto árabe">A+</button>
+  </div>
+  <div id="vista"><p class="mudo"><span class="e">Cargando…</span><span class="t i">Yükleniyor…</span></p></div>
+</section>
+
+</main>
+<script src="js/coran.js"></script>
+</body>
+</html>
